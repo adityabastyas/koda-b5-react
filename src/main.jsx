@@ -1,17 +1,22 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router";
 // import './index.css'
 // import App from "./App.jsx";
 import Calculate from "./components/Calculate.jsx";
 import Headers from "./components/Headers.jsx";
 import ProductData from "./pages/ProductData.jsx";
 import RickAndMorty from "./pages/RickAndMorty.jsx";
+import Router from "./Router.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    {/* <ProductData /> */}
-    {/* <Headers /> */}
-    {/* <Calculate /> */}
-    <RickAndMorty />
+    <BrowserRouter>
+      {/* <ProductData /> */}
+      {/* <Headers /> */}
+      {/* <Calculate /> */}
+      {/* <RickAndMorty /> */}
+      <Router />
+    </BrowserRouter>
   </StrictMode>
 );
