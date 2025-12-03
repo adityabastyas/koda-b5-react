@@ -8,6 +8,8 @@ import Headers from "./components/Headers.jsx";
 import ProductData from "./pages/ProductData.jsx";
 import RickAndMorty from "./pages/RickAndMorty.jsx";
 import Router from "./Router.jsx";
+import Login from "./Login.jsx";
+import Home from "./pages/Home.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -17,6 +19,7 @@ createRoot(document.getElementById("root")).render(
       {/* <Calculate /> */}
       {/* <RickAndMorty /> */}
       <Router />
+      {/* <Login /> */}
     </BrowserRouter>
   </StrictMode>
 );
