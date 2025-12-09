@@ -2,8 +2,11 @@ import { useState, useEffect } from "react";
 
 const RickAndMorty = () => {
   const [allRick, setAllRiks] = useState([]);
-  const [ricks, setRicks] = useState([]);
-  const [keyword, setKeyword] = useState("");
+
+  // const [search, setSearch] = useState([]);
+  const [result, setResult] = useState([]);
+
+  const [select, setSelect] = useState("");
 
   const url = "https://rickandmortyapi.com/api/character";
   useEffect(() => {
@@ -14,9 +17,6 @@ const RickAndMorty = () => {
           throw new Error(`${response.status}: ${response.statusText}`);
         }
         const datas = await response.json();
-        // console.log(datas);
-        // setAllRiks(datas);
-        console.log(datas.results);
 
         const rickMap = datas.results.slice(0, 20).map((item) => {
           return {
@@ -28,32 +28,33 @@ const RickAndMorty = () => {
             gender: item.gender,
           };
         });
-        // console.log(rickMap);
+
         setAllRiks(rickMap);
-        setRicks(rickMap);
+        setResult(rickMap);
       } catch (error) {
         console.log(error);
       }
     })();
   }, []);
 
-  const handleChange = (e) => {
-    const value = e.target.value;
-    setKeyword(value);
-
-    if (value.trim() === "") {
-      setRicks([...allRick]);
-    }
-  };
-
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const result = allRick.filter((item) =>
-      item.name.toLowerCase().includes(keyword.toLowerCase())
-    );
+    const inInput = e.target.masukInput.value.toLowerCase();
 
-    setRicks([...result]);
+    const filtered = allRick.filter((item) => {
+      const searchItem = item.name.toLowerCase().includes(inInput);
+
+      const selectFilter =
+        select === "" ||
+        item.species.toLowerCase() === select.toLocaleLowerCase();
+
+      return searchItem && selectFilter;
+    });
+
+    setResult(filtered);
+
+    e.target.masukInput.value = "";
   };
 
   return (
@@ -63,8 +64,10 @@ const RickAndMorty = () => {
         <input
           type='text'
           placeholder='Search by name...'
-          value={keyword}
-          onChange={handleChange}
+          id='masukInput'
+          name='masukInput'
+          // value={keyword}
+          // onChange={handleChange}
           className='border px-3 py-1 rounded w-64'
         />
 
@@ -74,11 +77,35 @@ const RickAndMorty = () => {
         >
           Search
         </button>
+        <select
+          onChange={(e) => {
+            setSelect(e.target.value);
+          }}
+          value={select}
+          name='selectItem'
+          id='selectItem'
+        >
+          <option value='' disabled>
+            Choose Species to Filter
+          </option>
+          <option value='human'>Human</option>
+          <option value='alien'>Alien</option>
+        </select>
+        <button
+          className='border bg-amber-300 rounded-3xl'
+          onClick={() => {
+            setResult(allRick);
+            setSelect("");
+          }}
+          type='button'
+        >
+          Reset Filter
+        </button>
       </form>
 
       {/* GRID DATA */}
       <div className='grid grid-cols-4'>
-        {ricks.map((item) => (
+        {result.map((item) => (
           <div
             className='bg-white rounded-lg shadow hover:shadow-lg transition overflow-hidden'
             key={item.id}

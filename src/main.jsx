@@ -10,16 +10,20 @@ import RickAndMorty from "./pages/RickAndMorty.jsx";
 import Router from "./Router.jsx";
 import Login from "./Login.jsx";
 import Home from "./pages/Home.jsx";
+import FakeProducts from "./pages/FakeProducts.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <BrowserRouter>
-      {/* <ProductData /> */}
-      {/* <Headers /> */}
-      {/* <Calculate /> */}
-      {/* <RickAndMorty /> */}
-      <Router />
-      {/* <Login /> */}
-    </BrowserRouter>
+    {/* <ThemeProvider> */}
+    {/* <BrowserRouter> */}
+    {/* <ProductData /> */}
+    {/* <Headers /> */}
+    {/* <Calculate /> */}
+    <RickAndMorty />
+    {/* <FakeProducts /> */}
+    {/* <Router /> */}
+    {/* <Login /> */}
+    {/* </BrowserRouter> */}
+    {/* </ThemeProvider> */}
   </StrictMode>
 );
